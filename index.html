@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hotel Website Redesigns — Concept Projects</title>
+<style>
+  :root { --ink:#1b2230; --muted:#5a6475; --accent:#0a66c2; --card:#fff; --bg:#f4f6fa; --line:#e2e6ee; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 16px 40px; }
+  h1 { font-size: clamp(28px, 5vw, 42px); line-height:1.15; }
+  .lead { color:var(--muted); font-size: 17px; margin-top: 10px; max-width: 720px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+  .tag { background:#e8f1fb; color:var(--accent); border-radius:999px; padding:3px 11px; font-size:13px; font-weight:600; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 32px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img { width:100%; aspect-ratio: 16/9; object-fit:cover; display:block; background:#dde3ec; }
+  .card .body { padding: 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .card h2 { font-size: 20px; }
+  .card p { color:var(--muted); font-size: 15px; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:8px; }
+  .btn { display:inline-block; padding: 9px 16px; border-radius: 9px; font-weight:600; font-size:14px; text-decoration:none; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-ghost { border:1px solid var(--line); color:var(--ink); background:#fff; }
+  .note { margin-top: 32px; font-size: 13.5px; color: var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+  .note a, .author a { color: var(--accent); }
+  .author { margin-top: 8px; font-size: 14.5px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Hotel Website Redesigns</h1>
+  <p class="lead">Concept redesigns of two spa hotels in Świeradów-Zdrój, Poland. Each one is a single-page website built from scratch with HTML, CSS and vanilla JavaScript, with four languages (PL / EN / DE / CS), filterable offers and rooms, a photo gallery and a responsive layout.</p>
+  <div class="tags">
+    <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Responsive</span><span class="tag">i18n</span>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <img src="https://u.profitroom.pl/2020-hotelbuczynski-pl/thumb/800x0/uploads/Hotel/hotelbuczynski-093.jpg" alt="Hotel Buczyński building" loading="lazy">
+      <div class="body">
+        <h2>Hotel Buczyński**** Medical &amp; SPA</h2>
+        <p>A family spa and medical hotel: treatment packages, rooms, restaurant, events and a live webcam.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="buczynski/">Open website</a>
+          <a class="btn btn-ghost" href="buczynski/pokaz.html">Device preview</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="https://u.profitroom.pl/2020-parkhotel-pl/thumb/800x0/uploads/hotel/Park_Hotel_2015_20.jpg" alt="Park Hotel building" loading="lazy">
+      <div class="body">
+        <h2>Park Hotel**** KUR &amp; SPA</h2>
+        <p>An adults-only spa hotel with offers, rooms, dining, a gallery and a guest FAQ.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="park-hotel/">Open website</a>
+          <a class="btn btn-ghost" href="park-hotel/pokaz.html">Device preview</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <p class="note">These are portfolio concept projects and are not the hotels' official websites. Online booking is turned off in these copies. Hotel names, logos and photos belong to their owners. Official sites: <a href="https://www.hotelbuczynski.com" target="_blank" rel="noopener">hotelbuczynski.com</a> · <a href="https://www.parkhotel.pl" target="_blank" rel="noopener">parkhotel.pl</a></p>
+  <p class="author">Made by <b>Oleksandr Andreichenko</b>, junior developer in Wrocław · <a href="https://github.com/nezikl481-lab">GitHub</a></p>
+</main>
+</body>
+</html>

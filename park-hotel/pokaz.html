@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b201b">
+<title>Concept: Park Hotel – nowa strona na urządzeniach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b201b; --bg2:#12322a; --line:rgba(255,255,255,.14); --txt:#e3ece7; --muted:#9fb6ab; --brass:#c29a4b;
+  --frame:#1d2422; --frame-edge:#3a4441;
+  --serif:"Newsreader", Georgia, serif; --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#17423a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--txt);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:6px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:22px clamp(16px,3vw,40px)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:48px;height:auto;font-size:0;color:transparent;overflow:hidden}
+.brand h1{margin:0;font:400 1.55rem/1.1 var(--serif);color:#fff}
+.brand p{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+.tabs{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08);margin-left:auto}
+.tabs button{border:0;background:none;color:var(--muted);font:600 .95rem var(--sans);padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--bg)}
+.langs{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08)}
+.langs button{border:0;background:none;color:var(--muted);font:700 .9rem var(--sans);padding:10px 14px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
+.langs button[aria-pressed="true"]{background:var(--brass);color:#1b160b}
+.open{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:var(--brass);color:#1b160b;font-weight:600;text-decoration:none}
+main{flex:1;position:relative;display:flex;justify-content:center;align-items:flex-start;padding:10px 16px 30px;overflow:hidden}
+.row{display:flex;align-items:flex-end;gap:80px;transform-origin:top center;transition:transform .7s cubic-bezier(.22,.8,.2,1)}
+.device{display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .5s}
+.device[hidden]{display:none}
+.cap{font:600 26px var(--sans);color:#fff;text-align:center}
+.cap small{display:block;font-weight:400;font-size:20px;color:var(--muted);margin-top:4px}
+iframe{display:block;border:0;background:#fff}
+
+.laptop .lid{padding:26px 26px 30px;background:var(--frame);border-radius:30px 30px 0 0;box-shadow:inset 0 0 0 2px var(--frame-edge),0 40px 90px -30px rgba(0,0,0,.7)}
+.laptop .bar{display:flex;align-items:center;gap:14px;height:52px;padding:0 18px;background:#e9edeb;border-radius:8px 8px 0 0}
+.laptop .dots{display:flex;gap:9px}.laptop .dots i{width:14px;height:14px;border-radius:50%;background:#c9d1cd}
+.url{flex:1;max-width:560px;margin:0 auto;height:32px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font:500 17px var(--sans);color:#4c5a54}
+.url svg{opacity:.6}
+.laptop .base{width:calc(100% + 140px);height:36px;margin-left:-70px;background:linear-gradient(#cfd6d3,#9aa5a0);border-radius:0 0 26px 26px;position:relative}
+.laptop .base::before{content:"";position:absolute;left:50%;top:0;width:200px;height:12px;margin-left:-100px;background:#8a9590;border-radius:0 0 14px 14px}
+
+.phone{position:relative;padding:16px;background:var(--frame);box-shadow:inset 0 0 0 2px var(--frame-edge),0 40px 90px -30px rgba(0,0,0,.7)}
+.phone .screen{position:relative;overflow:hidden;background:#000}
+.ios{border-radius:64px}
+.ios .screen{border-radius:50px}
+.android{border-radius:44px;padding:12px}
+.android .screen{border-radius:34px}
+.sbar{display:flex;align-items:center;justify-content:space-between;padding:0 30px;font:600 17px var(--sans);color:#fff;background:#0f2a24}
+.ios .sbar{height:54px;padding:6px 34px 0}
+.android .sbar{height:36px;font-size:15px;padding:0 22px}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.cam-pill{position:absolute;left:50%;top:12px;width:122px;height:34px;margin-left:-61px;border-radius:20px;background:#000;z-index:3}
+.cam-dot{position:absolute;left:50%;top:10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#000;z-index:3}
+.abar{display:flex;align-items:center;gap:10px;padding:0 14px;background:#f3f5f4}
+.ios .abar{height:76px;padding:8px 16px 22px}
+.android .abar{height:58px;background:#f3f5f4}
+.abar .url{height:40px;font-size:16px;max-width:none}
+.android .abar .url{justify-content:flex-start;padding:0 16px}
+.gest{height:26px;background:#f3f5f4;display:grid;place-items:center}
+.gest i{width:120px;height:5px;border-radius:3px;background:#2a2f2d}
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--muted);white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.small-note{display:none;padding:30px 20px;text-align:center}
+@media (max-width:700px){
+  .tabs{margin-left:0;width:100%;overflow-x:auto}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+<!-- portfolio notice -->
+<div id="concept-note" role="note" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;max-width:calc(100% - 24px);
+  background:rgba(20,24,32,.92);color:#fff;font:500 12.5px/1.35 system-ui,'Segoe UI',Arial,sans-serif;
+  padding:8px 12px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.25);backdrop-filter:blur(4px)">
+  <b>Concept redesign</b> &middot; portfolio project, not the official site &middot;
+  <a href="https://www.parkhotel.pl" target="_blank" rel="noopener" style="color:#ffd27a;text-decoration:underline">parkhotel.pl</a>
+</div>
+
+<header>
+  <div class="brand">
+    <img src="https://www.parkhotel.pl/img/logo_new.png" alt="Logo Park Hotel KUR &amp; SPA">
+    <div><h1>Nowa strona Park Hotel</h1><p>Podgląd na komputerze, iPhonie i Androidzie</p></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Urządzenie">
+    <button type="button" data-show="all" aria-pressed="true">Wszystkie</button>
+    <button type="button" data-show="laptop" aria-pressed="false">Komputer</button>
+    <button type="button" data-show="ios" aria-pressed="false">iPhone</button>
+    <button type="button" data-show="android" aria-pressed="false">Android</button>
+  </div>
+  <div class="langs" role="group" aria-label="Język strony">
+    <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+    <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    <button type="button" data-lang="cs" aria-pressed="false">CZ</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="open" id="openFull" href="index.html" target="_blank" rel="noopener">Otwórz pełną stronę</a>
+</header>
+
+<main id="stage">
+  <div class="row" id="row">
+    <div class="device" data-dev="laptop">
+      <div class="laptop">
+        <div class="lid">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>parkhotel.pl</span><span style="width:70px"></span></div>
+          <iframe data-src="index.html" width="1440" height="860" title="Strona na komputerze"></iframe>
+        </div>
+        <div class="base"></div>
+      </div>
+      <div class="cap">Komputer<small>1440 × 900</small></div>
+    </div>
+
+    <div class="device" data-dev="ios">
+      <div class="phone ios">
+        <div class="screen">
+          <span class="cam-pill"></span>
+          <div class="sbar"><span>12:30</span><span class="ic"><svg width="20" height="14" viewBox="0 0 20 14" fill="#fff"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></svg><svg width="28" height="14" viewBox="0 0 28 14"><rect x="1" y="1" width="23" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="3" y="3" width="17" height="8" rx="2" fill="#fff"/><rect x="25.5" y="5" width="1.8" height="4" rx=".9" fill="#fff" fill-opacity=".5"/></svg></span></div>
+          <iframe data-src="index.html" width="390" height="714" title="Strona na iPhonie"></iframe>
+          <div class="abar"><span class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>parkhotel.pl</span></div>
+        </div>
+      </div>
+      <div class="cap">iPhone<small>Safari · 390 × 844</small></div>
+    </div>
+
+    <div class="device" data-dev="android">
+      <div class="phone android">
+        <div class="screen">
+          <span class="cam-dot"></span>
+          <div class="sbar"><span>12:30</span><span class="ic"><svg width="16" height="14" viewBox="0 0 16 14" fill="#fff"><path d="M16 0v14H0z"/></svg><svg width="10" height="16" viewBox="0 0 10 16"><rect x="0" y="1.5" width="10" height="14.5" rx="1.5" fill="#fff"/><rect x="3" y="0" width="4" height="2" rx=".5" fill="#fff"/></svg></span></div>
+          <div class="abar"><span class="url"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>parkhotel.pl</span></div>
+          <iframe data-src="index.html" width="412" height="795" title="Strona na Androidzie"></iframe>
+          <div class="gest"><i></i></div>
+        </div>
+      </div>
+      <div class="cap">Android<small>Chrome · 412 × 915</small></div>
+    </div>
+  </div>
+</main>
+<p class="hint">Każde urządzenie działa naprawdę: przewijaj, klikaj pokoje i otwieraj model 3D</p>
+
+<script>
+(() => {
+  const row = document.getElementById("row"), stage = document.getElementById("stage");
+  const devs = [...document.querySelectorAll(".device")];
+  let mode = "all", lang = "pl";
+  const send = f => { try { f.contentWindow.postMessage({type:"ph-lang", lang}, "*"); } catch (e) {} };
+  function load(d){ const f = d.querySelector("iframe"); if (!f.src) { f.addEventListener("load", () => send(f)); f.src = f.dataset.src; } }
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    document.querySelectorAll("[data-lang]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll("iframe[src]").forEach(send);
+    document.getElementById("openFull").href = "index.html?lang=" + lang;
+  }));
+  function fit(){
+    row.style.transform = "none";
+    const vis = devs.filter(d => !d.hidden);
+    vis.forEach(load);
+    const w = row.scrollWidth, h = row.scrollHeight;
+    const availW = stage.clientWidth - 32, availH = innerHeight - stage.getBoundingClientRect().top - 40;
+    const s = Math.min(availW / w, availH / h, mode === "all" ? 1 : 1.2);
+    row.style.transform = `scale(${s})`;
+    stage.style.height = Math.ceil(h * s + 40) + "px";
+  }
+  document.querySelectorAll("[data-show]").forEach(b => b.addEventListener("click", () => {
+    mode = b.dataset.show;
+    document.querySelectorAll("[data-show]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    devs.forEach(d => d.hidden = !(mode === "all" || d.dataset.dev === mode));
+    fit();
+  }));
+  addEventListener("resize", fit);
+  fit();
+})();
+</script>
+</body>
+</html>
