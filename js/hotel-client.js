@@ -211,12 +211,14 @@
     });
   }
 
-  document.addEventListener("click", e => {
-    const a = e.target.closest('a.btn[href^="mailto:"]');
-    if (!a) return;
-    e.preventDefault();
-    openInquiry(topicFor(a.href));
-  });
+  if (window.HOTEL_DEMO_FORM) {
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a.btn[href^="mailto:"]');
+      if (!a) return;
+      e.preventDefault();
+      openInquiry(topicFor(a.href));
+    });
+  }
 
   loadOffers();
 })();

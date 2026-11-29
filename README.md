@@ -25,7 +25,7 @@ Concept redesigns of two spa hotel websites in Świeradów-Zdrój, Poland:
 - Connected to my Python backend **[hotel-api](https://github.com/nezikl481-lab/hotel-api)** (FastAPI):
   - offers are loaded from the API (`GET /api/hotels/{hotel}/offers`)
   - "Sprawdź dostępność" shows free rooms and the price for the stay (`GET /availability`)
-  - e-mail buttons open a contact form that is saved in the database (`POST /inquiries`)
+  - e-mail buttons open a contact form that is saved in the database (`POST /inquiries`); this demo form runs only locally, on the public site the buttons keep the hotel's real e-mail links so no visitor data is collected
   - if the API is offline, the site falls back to its built-in data
 
 ## Tech stack
