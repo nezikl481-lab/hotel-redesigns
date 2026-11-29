@@ -9,8 +9,7 @@
   "use strict";
 
   const script = document.currentScript;
-  const HOTEL = script.dataset.hotel;            // "buczynski" | "park-hotel"
-  const OFFICIAL = script.dataset.site;          // official website of the hotel
+  const HOTEL = script.dataset.hotel;            // "szron" | "kwarc"
   const API = (window.HOTEL_API_URL || "").replace(/\/$/, "");
   const site = window.HotelSite;                 // exposed by the main page script
   if (!API || !site) return;
@@ -118,8 +117,7 @@
       <p class="sub">${checkIn} → ${checkOut}</p>
       <label>${T("Liczba gości", "Guests")}<select id="apiGuests">${[1, 2, 3, 4].map(n => `<option ${n === 2 ? "selected" : ""}>${n}</option>`).join("")}</select></label>
       <div id="apiRooms" class="msg">${T("Sprawdzam…", "Checking…")}</div>
-      <p class="demo">${T("Dostępność demonstracyjna (projekt portfolio). Prawdziwa rezerwacja:", "Demo availability (portfolio project). Real booking:")}
-        <a href="${OFFICIAL}" target="_blank" rel="noopener">${OFFICIAL.replace(/^https?:\/\/(www\.)?/, "")}</a></p>`);
+      <p class="demo">${T("Dostępność demonstracyjna – hotel fikcyjny (projekt portfolio).", "Demo availability – fictional hotel (portfolio project).")}</p>`);
 
     const box = d.querySelector("#apiRooms");
     const run = async () => {
