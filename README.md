@@ -5,7 +5,8 @@ Concept redesigns of two spa hotel websites in Świeradów-Zdrój, Poland:
 - **Hotel Buczyński\*\*\*\* Medical & SPA**
 - **Park Hotel\*\*\*\* KUR & SPA**
 
-**Live demo:** https://nezikl481-lab.github.io/hotel-redesigns/
+**Live demo:** https://nezikl481-lab.github.io/hotel-redesigns/  
+**API:** https://hotel-api-f2uo.onrender.com/docs (free hosting: the first request after a pause can take ~30 s)
 
 | Website | Device preview |
 |---|---|
